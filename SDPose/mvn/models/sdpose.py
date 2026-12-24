@@ -4,7 +4,7 @@ from torch import nn
 from mvn.models import pose_hrnet
 from mvn.models.networks import network
 from mvn.models.cpn.test_config import cfg
-from mvn.models.sdpose_former import SDPoseTransformer
+from mvn.models.sdpose_former import PoseAnchored
 
 from Depth_Anything_V2.depth_anything_v2.dpt_feat import DepthAnythingV2
 
@@ -32,7 +32,7 @@ class SDPose(nn.Module):
             for p in self.backbone.parameters():
                 p.requires_grad = False
 
-        self.volume_net = PoseTransformer(config.model.poseformer, backbone=config.model.backbone.type)
+        self.poseanchored_net = PoseAnchored(config.model.poseformer, backbone=config.model.backbone.type)
 
         ##### Depth Anything V2########
         depth_cfg = config.model.depth_anything
@@ -83,7 +83,7 @@ class SDPose(nn.Module):
             align_corners=True
         )
 
-        keypoints_3d = self.volume_net(keypoints_2d_cpn, keypoints_2d_cpn_crop, features_list, depth_maps)
+        keypoints_3d = self.poseanchored_net(keypoints_2d_cpn, keypoints_2d_cpn_crop, features_list, depth_maps)
 
         return keypoints_3d
 
