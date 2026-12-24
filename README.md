@@ -33,12 +33,14 @@ We use [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) a
 Download the pretrained [Depth Anything V2-Large](https://huggingface.co/depth-anything/Depth-Anything-V2-Large) checkpoint and place it in `SDPose/Depth_Anything_V2/checkpoints/`.
 
 
-## Training from scratch
+## Human3.6M
+
+### Training from scratch
 
 ```bash
 python train.py --config experiments/human36m/human36m.yaml --backbone hrnet_32 --logdir ./logs
 ```
-## Evaluating
+### Evaluating
 ```bash
 python train.py --config experiments/human36m/human36m.yaml --backbone hrnet_32 --logdir ./logs --eval
 ```
