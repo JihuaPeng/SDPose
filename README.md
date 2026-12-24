@@ -44,3 +44,15 @@ python train.py --config experiments/human36m/human36m.yaml --backbone hrnet_32 
 ```bash
 python train.py --config experiments/human36m/human36m.yaml --backbone hrnet_32 --logdir ./logs --eval
 ```
+
+## MPI-INF-3DHP
+### Training from scratch
+```bash
+python train.py -f 1 -b 40 --train 1 --lr 0.0007 -lrd 0.97 --backbone hrnet_32
+```
+
+### Evaluating
+```bash
+python train.py -f 1 -b 40 --train 0 --reload 1 --backbone hrnet_32
+```
+
