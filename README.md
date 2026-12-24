@@ -27,3 +27,7 @@ Please refer it to set up the MPI-INF-3DHP dataset (also under ./data directory)
 ```bash
 python train.py --config experiments/human36m/human36m.yaml --backbone hrnet_32 --logdir ./logs
 ```
+## Evaluating
+```bash
+python train.py --config experiments/human36m/human36m.yaml --backbone hrnet_32 --logdir ./logs --eval
+```
