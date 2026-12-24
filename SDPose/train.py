@@ -17,7 +17,7 @@ from tqdm import tqdm
 from tensorboardX import SummaryWriter
 
 from mvn import datasets
-from mvn.models.sdpose import CA_PF
+from mvn.models.sdpose import SDPose
 from mvn.models.loss import MPJPE, KeypointsMSELoss, KeypointsMSESmoothLoss, KeypointsMAELoss
 from mvn.utils import misc
 from mvn.utils.cfg import config, update_config, update_dir
@@ -159,14 +159,6 @@ def one_epoch_full(model, criterion, optimizer, config, dataloader, device, epoc
     else:
         model.eval()
 
-    # if is_train:
-    #     model.train()
-    #     if config.model.backbone.fix_weights:
-    #         model.backbone.eval()
-    #         model.volume_net.train()
-    # else:
-    #     model.eval()
-
     epoch_loss_3d, N = 0.0, 0
     metric_dict = defaultdict(list)
     results = defaultdict(list)
@@ -259,25 +251,9 @@ def one_epoch_full(model, criterion, optimizer, config, dataloader, device, epoc
                                                         None, config)
         return res
 
-
-# baseline dist
-# def init_distributed(args):
-#     if "WORLD_SIZE" not in os.environ or int(os.environ["WORLD_SIZE"]) < 1:
-#         return False
-#     torch.cuda.set_device(args.local_rank)
-#     assert os.environ["MASTER_PORT"], "Set MASTER_PORT or use PyTorch launcher"
-#     assert os.environ["RANK"], "Use PyTorch launcher and specify RANK"
-#     os.environ['PYTHONHASHSEED'] = str(args.seed)
-#     torch.manual_seed(args.seed)
-#     torch.distributed.init_process_group(backend="nccl", init_method="env://")
-#     return True
-
-
-
 # torch run
 def init_distributed(args):
 
-    # torchrun 环境中才启用 DDP
     if "RANK" not in os.environ:
         return False
 
@@ -312,12 +288,6 @@ def main(args):
 
     device = torch.device(local_rank)
     torch.cuda.set_device(device)
-
-    # master = True
-    # rank, world_size = None, None
-    # if is_distributed and os.environ["RANK"]:
-    #     rank, world_size = int(os.environ["RANK"]), int(os.environ["WORLD_SIZE"])
-    #     master = (rank == 0)
 
     # device = torch.device(args.local_rank if is_distributed else 0)
     config.train.n_iters_per_epoch = None
