@@ -27,6 +27,10 @@ Make sure you have the following dependencies installed:
 The MPI-INF-3DHP dataset setting follows the [P-STMO](https://github.com/paTRICK-swk/P-STMO).
 Please refer it to set up the MPI-INF-3DHP dataset (also under ./data directory).
 
+## Depth Anything V2 Setup
+We use [Depth Anything V2](https://github.com/DepthAnything/Depth-Anything-V2) as a frozen depth foundation model to extract intermediate dense features from its DPT decoder.
+Download the pretrained [Depth Anything V2-Large](https://huggingface.co/depth-anything/Depth-Anything-V2-Large) checkpoint and place it in `SDPose/Depth_Anything_V2/checkpoints/`.
+
 
 ## Training from scratch
 
