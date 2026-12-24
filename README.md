@@ -25,5 +25,5 @@ Please refer it to set up the MPI-INF-3DHP dataset (also under ./data directory)
 ## Training from scratch
 
 ```bash
-python train.py --config experiments/human36m/human36m_depv2_map_high.yaml --backbone hrnet_32 --logdir ./logs
+python train.py --config experiments/human36m/human36m.yaml --backbone hrnet_32 --logdir ./logs
 ```
